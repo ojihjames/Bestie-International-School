@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bestie International School</title>
+    <link rel="stylesheet" href="schoolll.css">
+</head>
+<body>
+ <nav>
+<h2><img src="img/1.jpg" alt=""></h2>
+
+	<ul><li onclick="scrollToId('home')">Home </li>
+    <li onclick="scrollToId('teachers')">Teachers</li><a href="Admission .html" class="white-link">Admission</a>
+        <li onclick="scrollToId('contact')"><a href="conact.html" class="white-link">Conact</a></li> </ul>
+        <a href="Admission .html" class="nav-btn">Apply Now</a>       
+ <a href="login.html" class="nav-btn">Login</a>
+    </nav> 
+         <div class="hero" id="home">
+            <h1>Bestie International School</h1>
+         <p>Learning, Character & Excellencein PortHarcourt❤️</p>
+         <a href="Admission .html" class="hero-btn">Apply for Admission</a>
+<a href="courses.html" class="hero-btn light">View Courses</a>
+ 
+</div> 
+<div class="stats">
+    <div class="stat"><h2>500+</h2><p>Students</p>
+</div>
+<div class="stat"><h2>30+</h2><p>Teachers</p>
+</div>
+<div class="stat"><h2>15</h2><p>Year so Excellence</p>
+</div>
+<div class="stat"><h2>98%</h2><p>WAEC Pass Rate</p></div> 
+</div> 
+ <div class="section"id="courses"><h2>Our Courses/Subjects</h2>
+<p>Search for any subject</p>
+<div class="search">
+    <input id="searchBox"placeholder="Search Mathematics, English,ICT..." onkeyup="filterCourses()">
+</div>
+<div class="grid" id="courseGrid">
+
+</div>
+ </div>  
+
+ <div class="section"id="teachers"style="background:#eef2ff">
+    <h2>MeetOurTeachers</h2><div class="teachers"><div class="teacher">
+        <img src="img/3e.jpg">
+        <h3>Mrs.Ada</h3><p>EnglishTeacher</p><p>⭐10YearsExperience</p>
+    </div>
+        <div class="teacher">
+            <img src="img/4m.jpg">
+            <h3>Mr.John</h3><p>Mathematics</p><p>⭐8YearsExperience</p></div>
+            <div class="teacher"><img src="img/5IT.jpg">
+            <h3>Mr.David</h3>
+ <p>ICT/Computer</p><p>⭐6YearsExperience</p></div></div> 
+ <div class="section"id="notice"><h2>📢SchoolNoticeBoard</h2>
+ <div class="notice"><b>📌Resumption:
+ </b>Newtermresumes12thJanuary,2027.Allstudentsmustresumeontime.
+</div><div class="notice"><b>📌Inter-HouseSports:
+</b>Comingup20thFebruary.Practicestartsnextweek!</div>
+<div class="notice"><b>📌PTAMeeting:</b>Saturday10amatSchoolHall.Allparentsareinvited.
+</div> </div>  <div class="section"id="admission"><h2>For OFFICAL USE ONLY</h2>
+<div class="form-box">
+    <label>Student Full Name</label><input id="sName"placeholder="e.g.ChiamakaObi">
+    <label>Phone Number</label><input id="sPhone"placeholder="e.g.0803...">
+    <label>ClassYouWant</label>
+<select id="sClass"><option>JSS1</option><option>JSS2
+    </option><option>JSS3</option><option>SS1</option><option>SS2</option><option>SS3</option>
+</select><button onclick="submitAdmission()">SubmitApplication</button>
+<p id="admissionResult"style="color:green;margin-top:10px;text-align:center"></p></div> 
+</div>  <div class="section"id="contact"><h2>ContactUs</h2>
+<p>📍PortHarcourt,RiversState<br>📞0800-000-0000<br>📧info@bestieschool.com
+    <br>🕐Mon-Fri:7:30am-4pm</p> </div>  
+    <footer>©2026BestieInternationalSchool|Learning,Character&Excellence</footer>  
+</body>
+<script src="sch.js" ></script>
+</html>

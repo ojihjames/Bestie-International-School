@@ -1,0 +1,66 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f0f4ff;color:#222}
+nav{background:#0a1f5c;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:900
+}
+nav div h2 img{
+        font-size: 25px;
+        width: 50px;
+        border-radius: 45px;
+    }
+    .white-link, .white-link:visited {
+    color: white;
+    text-decoration: none;
+  }
+.logo-circle{width:45px;height:45px;background:#ffcc00;color:#0a1f5c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+nav button{background:#ffcc00;color:#0a1f5c;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{
+    background:linear-gradient(rgba(10,42,107,.8),rgba(10,42,107,.8)),url(img/2.jpg);
+    background-size:cover;
+    background-position: center;
+    color:#fff;
+    text-align:center;
+    padding:90px 20px
+}
+.hero h1{font-size:34px}.hero h1 span{color:#ffcc00}
+.hero button{background:#ffcc00;color:#0a1f5c;border:none;padding:12px 26px;border-radius:25px;font-weight:bold;cursor:pointer;margin:5px}
+.hero .btn2{background:#fff;color:#0a1f5c}
+.container{max-width:850px;margin:0 auto;padding:16px}
+.card{background:#fff;padding:20px;border-radius:15px;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-bottom:14px}
+.card h2{color:#0a1f5c;margin-bottom:8px}.card h3{color:#0a1f5c;margin:14px 0 8px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;outline:none}
+label{font-size:13px;font-weight:bold;color:#555}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;background:#0a1f5c;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn-gold{background:#ffcc00;color:#0a1f5c}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#ef4444;color:#fff}
+.steps{display:flex;gap:8px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.step{padding:10px 16px;border-radius:20px;background:#e5e7eb;font-weight:bold;font-size:13px}
+.step.active{background:#0a1f5c;color:#fff}.step.done{background:#16a34a;color:#fff}
+.progress{background:#e5e7eb;height:12px;border-radius:20px;overflow:hidden;margin:8px 0}#bar{height:100%;width:33%;background:#16a34a;transition:.3s}
+.fee-box{background:#fffbe6;border:1px dashed #ffcc00;padding:14px;border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px}table th,table td{border-bottom:1px solid #eee;padding:9px;text-align:left;font-size:13px}table th{background:#0a1f5c;color:#fff}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}.badge-green{background:#dcfce7;color:#16a34a}.badge-yellow{background:#fef9c3;color:#a16207}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:50;justify-content:center;align-items:center;padding:12px}.modal-box{background:#fff;width:100%;max-width:450px;padding:22px;border-radius:15px;text-align:center}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.hero h1{font-size:26px}}
+
+/* ===== iPhone, Android, tablet and computer fixes ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+nav{position:-webkit-sticky;position:sticky;flex-wrap:wrap;gap:10px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+  padding-left:calc(18px + env(safe-area-inset-left));
+  padding-right:calc(18px + env(safe-area-inset-right))}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:bold}
+button{color:#0a1f5c;min-height:44px;touch-action:manipulation}
+.btn{color:#fff}.btn-gold{color:#0a1f5c}
+input,select,textarea{font-size:16px;max-width:100%;min-height:46px;background:#fff;color:#222}
+input[type="checkbox"]{min-height:0}
+input[type="date"]{-webkit-appearance:none;appearance:none;display:block}
+.row>div{min-width:0}
+.modal-box{max-height:90vh;overflow:auto}
+footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(max-width:600px){table{display:block;overflow-x:auto}.logo{font-size:13px}}

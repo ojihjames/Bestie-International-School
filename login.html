@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bestie International School (BIS)</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <nav><div class="logo"><div class="logo-circle">B</div> BESTIE INTERNATIONAL<br><small style="font-weight:400;font-size:11px">Learning with Love ❤️</small></div><div><span id="navUser">    <a href="school.html" class="white-link">HOME</a>
+</span> <button id="navLoginBtn" onclick="showPage('login')">Login</button> <button id="navLogoutBtn" onclick="logout()" style="background:#ef4444;color:#fff;display:none">Logout</button></div></nav>
+
+<!-- LOGIN PAGE - FIRST PAGE -->
+<div class="page active" id="page-login">
+  <div class="hero" style="border-radius:15px;margin-bottom:15px"><h1>Welcome to <span>BIS</span> 🎓</h1><p>Bestie International School - Login to continue</p></div>
+  <div class="card" style="max-width:450px;margin:0 auto">
+    <div class="tabs2"><button id="tabLogin" class="active" onclick="showAuth('login')">Login</button><button id="tabSignup" onclick="showAuth('signup')">Sign Up</button></div>
+    <label>Login As:</label>
+
+    <div class="role-row"><button id="roleStudent" class="active" onclick="setRole('Student')">👨‍🎓 Student</button><button id="roleParent" onclick="setRole('Parent')">👨‍👩‍👧 Parent</button><button id="roleTeacher" onclick="setRole('Teacher')">👩‍🏫 Teacher</button><button id="roleAdmin" onclick="setRole('Admin')">👑 Admin</button></div>
+    <div id="loginForm">
+        
+      <label id="loginLabel">Email / Student ID</label><input id="loginEmail" type="text" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. yourname@gmail.com">
+      <label>Password</label><div class="pass-wrap"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password"><button onclick="togglePass('loginPass',this)">👁️</button></div>
+      <p style="text-align:right;font-size:13px;color:#1e40af;cursor:pointer" onclick="forgotPass()">Forgot Password?</p>
+      <label><input type="checkbox" id="remember" style="width:auto"> Remember me</label>
+      <button class="btn" onclick="doLogin()">Login ➡️</button>
+      
+    </div>
+    <div id="signupForm" style="display:none">
+      <label>Full Name</label><input id="suName" autocomplete="name" autocapitalize="words" placeholder="e.g. Ada Obi">
+      <label>Email</label><input id="suEmail" type="email" autocomplete="email" autocapitalize="none" placeholder="e.g. ada@gmail.com">
+      <label>Phone</label><input id="suPhone" type="tel" autocomplete="tel" placeholder="0803...">
+      <label>Password</label><div class="pass-wrap"><input id="suPass" type="password" autocomplete="new-password" placeholder="Min 8 characters, letters and numbers"><button onclick="togglePass('suPass',this)">👁️</button></div>
+      <label>Confirm Password</label><input id="suPass2" type="password" autocomplete="new-password" placeholder="Repeat password">
+      <label><input type="checkbox" id="agree" style="width:auto"> I agree to BIS rules</label>
+      <button class="btn btn-gold" onclick="doSignup()">Create Account - Free</button>
+    </div>
+    <div id="msg" class="msg"></div>
+  </div>
+</div>
+
+<div class="hero" id="mainHero" style="display:none"><h1>Bestie International School <span>(BIS)</span><br>Admission is Open! 🎓</h1><p id="heroWelcome">Creche • Nursery • Primary • Secondary</p><button onclick="showPage('apply')">📝 Start Application</button><button style="background:#fff;color:#0a1f5c" onclick="showPage('fees')">View Fees</button></div>
+
+<div class="tabs" id="mainTabs" style="display:none">
+  <button id="tab-home" onclick="showPage('home')">🏠 Home</button><button id="tab-apply" onclick="showPage('apply')">📝 Apply</button><button id="tab-fees" onclick="showPage('fees')">💰 Fees</button><button id="tab-result" onclick="showPage('result')">📊 Result</button><button id="tab-dashboard" onclick="showPage('dashboard')">👤 Dashboard</button><button id="tab-admin" onclick="showPage('admin')">👑 Admin</button>
+</div>
+
+<div class="page" id="page-home"><div class="card"><h2>Welcome <span id="homeName">to BIS</span> 🏫</h2><p id="homeRoleText">Bestie International School - where your child learns with love, discipline and excellence.</p><div class="stat-row"><div class="stat"><b>500+</b><br>Students</div><div class="stat"><b>30+</b><br>Teachers</div><div class="stat"><b>98%</b><br>WAEC Pass</div><div class="stat"><b>15</b><br>Years</div></div></div><div class="card"><h2>Our Classes - Click to Apply</h2><div class="grid" id="classGrid"></div></div><div class="card"><h2>📸 School Life</h2><div class="gallery"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400"></div></div></div>
+
+<div class="page" id="page-apply"><div class="card"><h2>📝 Admission Application - Step <span id="stepNum">1</span>/3 - <span id="stepName">Student Info</span></h2><div class="progress"><div id="progressBar"></div></div>
+<div id="step1"><h3>1. Student Info</h3><div class="row"><div><label>First Name *</label><input id="fName" placeholder="Ada"></div><div><label>Surname *</label><input id="lName" placeholder="Obi"></div></div><div class="row"><div><label>Date of Birth</label><input id="dob" type="date"></div><div><label>Gender</label><select id="gender"><option>Female</option><option>Male</option></select></div></div><label>Class Applying For</label><select id="applyClass"><option>Creche</option><option>Nursery 1</option><option>Nursery 2</option><option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SSS 1</option><option>SSS 2</option><option>SSS 3</option></select><label>Previous School</label><input id="prevSchool" placeholder="Previous school"><button class="btn" onclick="nextStep(2)">Next ➡️</button></div>
+<div id="step2" style="display:none"><h3>2. Parent Info</h3><label>Parent Full Name *</label><input id="pName" placeholder="Mr. John Obi"><div class="row"><div><label>Phone *</label><input id="pPhone" placeholder="0803..."></div><div><label>Email</label><input id="pEmail" placeholder="parent@gmail.com"></div></div><label>Address</label><textarea id="pAddr" placeholder="Address"></textarea><label>School Bus?</label><select id="bus"><option>Yes - School Bus</option><option>No - Parent will drop</option></select><button class="btn" onclick="nextStep(1)">⬅️ Back</button><button class="btn btn-gold" onclick="nextStep(3)">Next ➡️</button></div>
+<div id="step3" style="display:none"><h3>3. Review & Submit</h3><div id="reviewBox" style="background:#f0f4ff;padding:14px;border-radius:10px;font-size:14px"></div><label><input type="checkbox" id="agree2" style="width:auto"> I agree to BIS rules & fees</label><button class="btn" onclick="nextStep(2)">⬅️ Back</button><button class="btn btn-green" onclick="submitApplication()">✅ Submit Application</button><p id="submitMsg" style="color:green;font-weight:bold;margin-top:10px"></p></div></div></div>
+
+<div class="page" id="page-fees"><div class="card"><h2>💰 School Fees 2026/2027</h2><table><tr><th>Class</th><th>Tuition</th><th>Bus</th><th>Total</th><th>Action</th></tr><tbody id="feeTable"></tbody></table><button class="btn btn-gold" onclick="showPage('apply')">Apply Now</button></div></div>
+
+<div class="page" id="page-result"><div class="card"><h2>📊 Check Result</h2><label>Student ID / Application ID</label><input id="resultId" placeholder="e.g. BIS2026-001"><button class="btn" onclick="checkResult()">Check Result</button><div id="resultBox" style="margin-top:15px"></div></div></div>
+
+<div class="page" id="page-dashboard"><div class="card"><h2>👤 My Dashboard</h2><p id="dashWelcome">Welcome!</p><div id="dashContent"></div><div id="dashRoleBox" style="margin-top:12px"></div><button class="btn" onclick="showPage('apply')">+ New Application</button></div><div class="card"><h2>My Applications</h2><table><tr><th>App ID</th><th>Student</th><th>Class</th><th>Status</th></tr><tbody id="myApps"></tbody></table></div></div>
+
+<div class="page" id="page-admin"><div class="card"><h2>👑 Admin Dashboard</h2><p id="adminMsg">Only Admin can see this page. Login as Admin.</p><div id="adminContent" style="display:none"><div class="stat-row"><div class="stat"><b id="aTotal">0</b><br>Total Apps</div><div class="stat"><b id="aPending">0</b><br>Pending</div><div class="stat"><b id="aAdmitted">0</b><br>Admitted</div></div><h3 style="margin-top:15px">All Applications</h3><table><tr><th>App ID</th><th>Student</th><th>Class</th><th>Parent</th><th>Status</th><th>Action</th></tr><tbody id="adminTable"></tbody></table><button class="btn btn-red" onclick="clearApps()">Clear All</button></div></div></div>
+
+<footer id="mainFooter" style="display:none">© 2026 Bestie International School (BIS) | Learning with Love ❤️<br>Port Harcourt | 0800-000-0000 | admission@bis-school.com</footer>
+
+<div class="modal" id="successModal"><div class="modal-box" style="text-align:center"><h1>🎉</h1><h2>Application Submitted!</h2><p id="successText"></p><button class="btn btn-green" onclick="closeModal()">Go to Dashboard</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="login.js"></script>
+
+</body>
+</html>

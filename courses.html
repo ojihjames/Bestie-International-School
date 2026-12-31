@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BIS - List of Courses | Bestie International School</title>
+<link rel="stylesheet" href="course.css">
+
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-circle"><h2><img src="img/1.jpg" alt=""></h2></div> BESTIE INTERNATIONAL<br>
+    <small style="font-weight:400;font-size:11px">Learning with Love ❤️
+
+    </small></div>
+    <a href="school.html" class="white-link">HOME</a>
+  </nav>
+
+<div class="hero">
+  <h1>BIS <span>List of Courses</span> 📚</h1>
+  <p>30+ Courses | Creche to SS 3 | WAEC • NECO • JAMB • Cambridge</p>
+  <button onclick="filterCourses('all')">All Courses</button>
+  <button style="background:#fff;color:#0a1f5c" onclick="filterCourses('Primary1-6')">Primary 1-6</button>
+  <button style="background:#fff;color:#0a1f5c" onclick="filterCourses('JSS1-3')">JSS 1-3</button>
+  <button style="background:#fff;color:#0a1f5c" onclick="filterCourses('SS1-3')">SS1-3</button>
+</div>
+
+<div class="tabs">
+  <button class="active" onclick="showSection('courses',this)">📚 All Courses</button>
+  <button onclick="showSection('teachers',this)">👩‍🏫 Our Teachers</button>
+  <button onclick="showSection('timetable',this)">🕒 Timetable</button>
+  <button onclick="showSection('clubs',this)">⚽ Clubs</button>
+</div>
+
+<div class="search"><input id="searchBox" placeholder="Search course... e.g. Mathematics, English, ICT" type="search" oninput="searchCourse()"></div>
+
+<!-- COURSES SECTION -->
+<div class="section" id="sec-courses">
+  <div class="card"><h2>👶 Creche & Nursery</h2><p>Age 1 - 5 | Play, Learn & Grow with Love</p>
+  <div class="grid" id="gridCreche"></div></div>
+
+  <div class="card"><h2>📚 Primary 1 - 6</h2><p>Foundation for Excellence</p>
+  <table><tr><th>Subject</th><th>Teacher</th><th>Class</th></tr><tbody id="tablePrimary"></tbody></table></div>
+
+  <div class="card"><h2>✏️ JSS 1 - 3</h2><p>Junior Secondary - BECE Prep</p>
+  <table><tr><th>Subject</th><th>Teacher</th><th>Class</th></tr><tbody id="tableJSS"></tbody></table></div>
+
+  <div class="card"><h2>🎓 SS 1 - 3 - Science / Art / Commercial</h2>
+  <p><span class="badge badge-blue">Science</span> <span class="badge badge-pink">Art</span> <span class="badge badge-gold">Commercial</span></p>
+  <table><tr><th>Subject</th><th>Teacher</th><th>Arm</th></tr><tbody id="tableSSS"></tbody></table></div>
+</div>
+
+<!-- TEACHERS -->
+<div class="section" id="sec-teachers" style="display:none">
+  <div class="card"><h2>👩‍🏫 Our Teachers</h2><p>Meet the BIS Teachers - Qualified, Caring, Experienced</p>
+  <div class="teacher"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200"><div><b>Mrs. Ada Obi - English Teacher</b><br><small>BA English | 8 Years | Teaches English, Literature, Verbal Reasoning</small><br><span class="badge badge-blue">English Dept</span></div></div>
+  <div class="teacher"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div><b>Mr. Chidi Eze - Mathematics Teacher</b><br><small>B.Sc Maths | 10 Years | Teaches Maths, Further Maths, Quantitative</small><br><span class="badge badge-green">Maths Dept</span></div></div>
+  <div class="teacher"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200"><div><b>Mr. David Okon - ICT / Computer Teacher</b><br><small>B.Sc Computer Science | Coding & Robotics | Teaches ICT, Coding Club</small><br><span class="badge badge-gold">ICT Dept</span></div></div>
+  <div class="teacher"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200"><div><b>Mrs. Grace James - Science Teacher</b><br><small>B.Sc Biology | Teaches Basic Science, Biology, Chemistry</small><br><span class="badge badge-pink">Science Dept</span></div></div>
+  </div>
+</div>
+
+<!-- TIMETABLE -->
+<div class="section" id="sec-timetable" style="display:none">
+  <div class="card"><h2>🕒 School Timetable - Monday to Friday</h2>
+  <table><tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th></tr>
+  <tr><td>8:00 - 8:30</td><td colspan="3">Assembly / Devotion 🙏</td></tr>
+  <tr><td>8:30 - 9:30</td><td>English</td><td>Mathematics</td><td>ICT</td></tr>
+  <tr><td>9:30 - 10:30</td><td>Mathematics</td><td>English</td><td>Science</td></tr>
+  <tr><td>10:30 - 11:00</td><td colspan="3">Break 🍔</td></tr>
+  <tr><td>11:00 - 12:00</td><td>Science</td><td>Social Studies</td><td>English</td></tr>
+  <tr><td>12:00 - 1:00</td><td>ICT</td><td>French</td><td>Mathematics</td></tr>
+  <tr><td>1:00 - 2:00</td><td colspan="3">Lunch + Clubs ⚽</td></tr>
+  </table></div>
+</div>
+
+<!-- CLUBS -->
+<div class="section" id="sec-clubs" style="display:none">
+  <div class="card"><h2>⚽ Extra Courses / Clubs</h2><div class="grid" id="gridClubs"></div></div>
+</div>
+
+<footer>© 2026 Bestie International School (BIS) | Learning with Love ❤️<br>Port Harcourt | 0800-000-0000</footer>
+
+
+<script src="course.js"></script>
+</body>
+</html>
