@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Contact Us | Bestie International School - BIS</title>
+<link rel="stylesheet" href="Contact.css">
+
+</head>
+<body>
+
+<nav>
+  
+  <div class="logo">
+  <div class="logo-circle"><h2><img src="img/1.jpg" alt=""></h2></div> BESTIE INTERNATIONAL<br>
+  <small style="font-weight:400;font-size:11px">Learning with Love ❤️</small>
+</div><button onclick="window.open('https://wa.me/2348125749260','_blank')">💬 WhatsApp Us
+
+</button>
+ <a href="login.html" class="white-link">Login</a>
+ <a href="school.html" class="white-link">HOME</a>
+</nav>
+
+<div class="hero">
+  <h1>Contact <span>BIS</span> 📞</h1>
+  <p>We love to hear from you! Call, WhatsApp, Visit or Send Message<br>We reply within <b>5 Minutes</b> during school hours.</p>
+  <button onclick="callSchool()">📞 Call Now</button>
+  <button class="btn2" onclick="whatsAppSchool()">💬 WhatsApp Now</button>
+  <p style="margin-top:12px"><span class="badge badge-green">● Online Now - Open</span> | Mon - Fri: 7:30am - 4:00pm | Sat: 9am - 12pm</p>
+</div>
+
+<div class="container">
+  <!-- CONTACT CARDS -->
+  <div class="grid">
+    <div class="contact-card" onclick="callSchool()"><div>📞</div><h3>Call Us</h3><p>08161823560<br>08125749260<br><small>Mon - Sat</small></p><button>Call Now</button></div>
+    <div class="contact-card" onclick="whatsAppSchool()"><div>💬</div><h3>WhatsApp</h3><p>Chat with Admission Officer<br>Reply in 5 mins<br><small>Online Now</small></p><button class="green">Chat Now</button></div>
+    <div class="contact-card" onclick="sendEmail()"><div>📩</div><h3>Email Us</h3><p>ojihjames205@gmail.com<br>admission@bis-school.com<br><small>Reply in 24hrs</small></p><button>Send Email</button></div>
+    <div class="contact-card" onclick="openMap()"><div>📍</div><h3>Visit Us</h3><p>No. 12 Bestie Street<br>Port Harcourt, Rivers<br><small>Click for Direction</small></p><button>View Map</button></div>
+  </div>
+
+  <div class="card">
+    <h2>📍 Our Location</h2>
+    <div class="map" onclick="openMap()">
+      <div style="font-size:48px">📍</div>
+      <h3>Bestie International School (BIS)</h3>
+      <p>No. 12 Bestie Street, Port Harcourt, Rivers State<br>Near Market Road / Bus Stop</p>
+      <button style="background:#0a1f5c;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;cursor:pointer">🗺️ Get Direction on Google Map</button>
+    </div>
+    <p style="margin-top:10px;font-size:13px;color:#666">🚌 School Bus covers: Rumuola, Rumuokoro, Eliozu, Choba, D-Line, GRA, Trans-Amadi, Elelenwo</p>
+  </div>
+
+  <div class="card">
+    <h2>💬 Send Us a Message</h2>
+    <p>Fill this form - e go enter for WhatsApp + School Email automatically.</p>
+    <div class="row"><div><label>Your Name *</label><input id="cName" autocomplete="name" autocapitalize="words" placeholder="e.g. Mr. John Obi"></div><div><label>Phone / WhatsApp *</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="0803..."></div></div>
+    <label>I am a:</label><select id="cWho"><option>Parent - Want to pay For My child Admission</option><option>Parent - Already in BIS</option><option>Student</option><option>Teacher - Want Job</option><option>Visitor / Others</option></select>
+    <label>What do you want?</label><select id="cSubject"><option>Admission Enquiry</option><option>School Fees</option><option>School Bus / Transport</option><option>Result / Report Card</option><option>Complaint / Suggestion</option><option>Job / Teaching Vacancy</option><option>Others</option></select>
+    <label>Your Message *</label><textarea id="cMsg" rows="4" placeholder="Type your message here... e.g. I want to admit my child to Primary 3. What is the fee?"></textarea>
+    <button class="btn btn-green" onclick="sendMessage('whatsapp')">💬 Send via WhatsApp</button>
+    <button class="btn" onclick="sendMessage('email')">📩 Send via Email</button>
+    <button class="btn btn-gold" onclick="saveMessage()">💾 Save Message (For School Admin)</button>
+    <p id="msgSent" style="color:green;font-weight:bold;margin-top:10px"></p>
+  </div>
+
+  <div class="card"><h2>📨 Messages We Received</h2><table><tr><th>Name</th><th>Subject</th><th>Message</th><th>Time</th></tr><tbody id="msgTable"></tbody></table></div>
+
+  <div class="card"><h2>🕒 Office Hours</h2>
+    <table><tr><th>Day</th><th>Open</th><th>Status</th></tr>
+    <tr><td>Monday - Friday</td><td>7:30am - 4:00pm</td><td><span class="badge badge-green">Open</span></td></tr>
+    <tr><td>Saturday</td><td>9:00am - 12:00pm</td><td><span class="badge badge-yellow">Half Day</span></td></tr>
+    <tr><td>Sunday</td><td>Closed</td><td><span class="badge badge-red">Closed</span></td></tr>
+    </table>
+    <p style="margin-top:10px;font-size:13px">📞 Emergency Line: <b>0800-000-0000</b> (Head Teacher) | For urgent matter only</p>
+  </div>
+
+  <div class="card"><h2>❓ Frequently Asked Questions</h2>
+    <div class="faq" onclick="toggleFaq(this)"><b>Q: How much is BIS school fees?</b><p>A: Creche ₦25,000, Nursery ₦30,000, Primary ₦45,000, JSS ₦55,000, SSS ₦65,000 per term. You can pay in 2 installments.</p></div>
+    <div class="faq" onclick="toggleFaq(this)"><b>Q: Do you have school bus?</b><p>A: Yes! We cover Rumuola, Rumuokoro, Eliozu, Choba, D-Line, GRA, Trans-Amadi, Elelenwo. Bus fee ₦10,000 - ₦15,000 per term.</p></div>
+    <div class="faq" onclick="toggleFaq(this)"><b>Q: When is admission closing?</b><p>A: Admission is open for 2026/2027 session. First 50 students get FREE admission form. Apply now!</p></div>
+    <div class="faq" onclick="toggleFaq(this)"><b>Q: What exam do you prepare for?</b><p>A: WAEC, NECO, JAMB, BECE, Common Entrance, Cambridge Checkpoint.</p></div>
+    <div class="faq" onclick="toggleFaq(this)"><b>Q: Can I pay fees online?</b><p>A: Yes! You can pay via Bank Transfer, WhatsApp, or in the BIS App. Ask for account details on WhatsApp.</p></div>
+  </div>
+</div>
+
+<footer>© 2026 Bestie International School (BIS) | Learning with Love ❤️<br>📍 No. 12 Bestie Street, Port Harcourt | 📞 0800-000-0000 | 📩 info@bis-school.com</footer>
+
+<script src="Contact.js"></script>
+</body>
+</html>
