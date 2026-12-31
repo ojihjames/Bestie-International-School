@@ -48,7 +48,7 @@ nav button{
     text-decoration: none;
   }
 .hero{
-    background:linear-gradient(rgba(10,42,107,.8),rgba(10,42,107,.8)),url(img/2.jpg);
+    background:linear-gradient(rgba(10,42,107,.5),rgba(10,42,107,.5)),url(2.jpg);
     background-size:cover;
     background-position: center;
     color:#fff;
